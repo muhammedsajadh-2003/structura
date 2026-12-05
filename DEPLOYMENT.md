@@ -115,7 +115,7 @@ You will paste these into Render in the next step.
    | `SUPABASE_SERVICE_ROLE_KEY` | the service_role key from Step 3 |
    | `SUPABASE_BUCKET` | `structura-private` |
 
-   The Node.js version is pinned to 20 by `backend/.nvmrc`; nothing to set.
+   Node.js 22.12 or newer is required and pinned by `backend/.nvmrc`; nothing to set.
 
 5. Open **Advanced**, set **Health Check Path** to `/api/health`.
 6. Click **Create Web Service** (or **Deploy Web Service**). Watch the log. After the build you should see:

@@ -42,7 +42,7 @@ export function masterCrud(router: Router, o: MasterOpts) {
   }));
 
   router.post('/', owner(async (ctx) => {
-    let data = ctx.body(o.schema);
+    let data = ctx.body(o.schema) as Record<string, any>;
     if (o.beforeSave) data = await o.beforeSave(ctx, data);
     if (o.codePrefix && !data.code) data.code = await nextFreeCode(ctx.db, ctx.companyId, o.table, o.codePrefix, o.codePrefix);
     const row = await insert(ctx.db, o.table, { ...data, companyId: ctx.companyId, createdBy: ctx.userId });
@@ -52,7 +52,7 @@ export function masterCrud(router: Router, o: MasterOpts) {
 
   router.put('/:id', owner(async (ctx) => {
     const existing = await mustFind(ctx.db, o.table, ctx.params.id, o.label, { lock: true });
-    let data = ctx.body(o.schema);
+    let data = ctx.body(o.schema) as Record<string, any>;
     if (o.beforeSave) data = await o.beforeSave(ctx, data, existing);
     if (o.codePrefix && !data.code) delete data.code;
     const row = await update(ctx.db, o.table, ctx.params.id, { ...data, updatedBy: ctx.userId }, { companyId: ctx.companyId });

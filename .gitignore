@@ -12,6 +12,7 @@ dist/
 
 # local uploads (logos, photos) when STORAGE_DRIVER=local
 backend/storage/
+backend/storage-test/
 
 # misc
 coverage/

@@ -114,7 +114,7 @@ milestonesRouter.get('/', owner(async (ctx) => {
   return { milestones, revisions };
 }));
 milestonesRouter.put('/', owner(async (ctx) => {
-  const schema = milestonePlanSchema.innerType().extend({ milestones: z.array(z.object({ id: z.string().uuid().optional().nullable(), name: z.string().trim().min(1).max(100), percentage: z.coerce.number().min(0).max(100), dueDate: z.coerce.date().optional().nullable(), stageId: z.string().uuid().optional().nullable() })).min(1) })
+  const schema = z.object({ ...milestonePlanSchema.shape, milestones: z.array(z.object({ id: z.string().uuid().optional().nullable(), name: z.string().trim().min(1).max(100), percentage: z.coerce.number().min(0).max(100), dueDate: z.coerce.date().optional().nullable(), stageId: z.string().uuid().optional().nullable() })).min(1) })
     .refine((v) => Math.abs(v.milestones.reduce((s, m) => s + m.percentage, 0) - 100) < 0.001, { message: 'Milestone percentages must total 100%', path: ['milestones'] });
   return setMilestonePlan(ctx, ctx.body(schema));
 }));

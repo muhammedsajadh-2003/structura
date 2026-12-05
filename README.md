@@ -44,7 +44,7 @@ structura/
 
 ## Run locally
 
-1. Install Node.js 20+.
+1. Install Node.js 22.12+.
 2. Open `backend/.env` (copy `backend/.env.example` if it is missing). Paste your Supabase pooler URLs from **Supabase → Connect** exactly as given, keeping `[YOUR-PASSWORD]`, and put your database password in `DB_PASSWORD="…"` (keep the quotes).
 3. From the `structura` folder:
    ```bash
