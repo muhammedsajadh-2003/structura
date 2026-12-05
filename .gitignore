@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+*.tsbuildinfo
+
+# secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+
+# local uploads (logos, photos) when STORAGE_DRIVER=local
+backend/storage/
+
+# misc
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
