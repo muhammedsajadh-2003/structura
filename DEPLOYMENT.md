@@ -131,7 +131,7 @@ You will paste these into Render in the next step.
 
 ## Step 5: Point the frontend at your Render URL
 
-Open `frontend/vercel.json` and replace `YOUR-RENDER-SERVICE` with your Render service name:
+Replace `YOUR-RENDER-SERVICE` with your Render service name in `frontend/vercel.json`. If the Vercel Root Directory is the repository root instead of `frontend`, update the root `vercel.json` too:
 
 ```json
 { "source": "/api/:path*", "destination": "https://structura-api.onrender.com/api/:path*" },
@@ -140,7 +140,7 @@ Open `frontend/vercel.json` and replace `YOUR-RENDER-SERVICE` with your Render s
 Keep `/api/:path*` at the end exactly as it is. Save, then push the change:
 
 ```
-git add frontend/vercel.json
+git add frontend/vercel.json vercel.json
 git commit -m "Point frontend to Render backend"
 git push
 ```
@@ -158,6 +158,8 @@ git push
    | Root Directory | click **Edit** → choose `frontend` → **Continue** |
    | Build / Output settings | leave as they are (`vercel.json` sets them) |
    | Environment Variables | none needed |
+
+   Setting the Root Directory to `frontend` uses `frontend/vercel.json`. If you leave it at the repository root, the root `vercel.json` builds `frontend` and publishes `frontend/dist`.
 
 4. Click **Deploy**. When it finishes you get an address like `https://structura-abc123.vercel.app`. Copy it; the main one is shown under **Domains** on the project page.
 
